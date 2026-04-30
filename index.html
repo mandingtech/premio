@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AiD Mining — Pitch Vídeo · MandingTech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,300;1,6..72,400&family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* paleta oficial AiD Mining v2 */
+  --ore-900: #3D2200;
+  --ore-800: #6B3D00;
+  --ore-700: #8E5500;
+  --ore-600: #C8860A;
+  --ore-500: #D99B1F;
+  --ore-400: #E8B23A;
+  --ore-300: #F0C862;
+  --ore-200: #F7DC94;
+
+  --earth-900: #141412;
+  --earth-800: #242420;
+  --earth-700: #36362E;
+  --earth-600: #4A4A40;
+  --earth-500: #68685C;
+  --earth-400: #8C8C80;
+  --earth-300: #B0B0A8;
+  --earth-200: #D4D4CC;
+  --earth-100: #EAEAE4;
+
+  --scan-cyan: #00C2D4;
+  --scan-cyan-dim: #007A86;
+  --scan-amber: #F0A030;
+  --signal-orange: #E85D24;
+  --signal-orange-light: #F58448;
+
+  /* MandingTech corporate (laranja + teal) */
+  --mt-orange: #E85D24;
+  --mt-teal: #1B5466;
+  --mt-teal-bright: #2A7A8E;
+
+  /* REE accent */
+  --ree-violet: #B894E8;
+
+  --font-display: 'Outfit', sans-serif;
+  --font-editorial: 'Newsreader', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--earth-900);
+  color: #fff;
+  font-family: var(--font-display);
+}
+
+.stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--earth-900);
+}
+
+/* scan lines de fundo (subtil) */
+.stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(0,194,212,0.018) 3px,
+    rgba(0,194,212,0.018) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* glow ambiente */
+.stage::after {
+  content: '';
+  position: absolute;
+  width: 800px; height: 800px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,134,10,0.08) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ============= HUD ============= */
+.hud {
+  position: absolute;
+  top: 24px; left: 32px; right: 32px;
+  display: flex; justify-content: space-between; align-items: center;
+  z-index: 100;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--earth-400);
+}
+
+.hud-brand { display: flex; align-items: center; gap: 12px; }
+.hud-mt-mini {
+  display: flex; align-items: center; gap: 8px;
+  color: var(--mt-orange);
+  font-weight: 600;
+}
+.hud-dot {
+  width: 6px; height: 6px;
+  background: var(--ore-500);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--ore-400);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+.hud-time { color: var(--ore-400); font-weight: 600; }
+
+.timeline {
+  position: absolute;
+  bottom: 80px; left: 60px; right: 60px;
+  height: 2px;
+  background: rgba(232, 178, 58, 0.15);
+  z-index: 100;
+}
+.timeline-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--ore-500), var(--ore-300));
+  width: 0%;
+  transition: width 0.1s linear;
+  box-shadow: 0 0 12px var(--ore-400);
+}
+
+.controls {
+  position: absolute;
+  bottom: 24px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; gap: 12px; align-items: center;
+  z-index: 100;
+}
+.btn {
+  background: transparent;
+  border: 1px solid rgba(232, 178, 58, 0.35);
+  color: #fff;
+  padding: 10px 22px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(8px);
+  font-weight: 500;
+}
+.btn:hover {
+  background: var(--ore-500);
+  color: var(--earth-900);
+  border-color: var(--ore-500);
+  box-shadow: 0 0 24px rgba(232, 178, 58, 0.4);
+}
+
+/* ============= LEGENDAS ============= */
+.subtitles {
+  position: absolute;
+  bottom: 110px; left: 50%;
+  transform: translateX(-50%);
+  max-width: 950px;
+  width: 90%;
+  text-align: center;
+  font-family: var(--font-editorial);
+  font-size: 22px;
+  font-weight: 400;
+  font-style: italic;
+  color: #fff;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.95);
+  z-index: 90;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  line-height: 1.4;
+}
+.subtitles.visible { opacity: 1; }
+.subtitles .accent { color: var(--ore-300); font-style: normal; font-weight: 600; }
+.subtitles .ree { color: var(--ree-violet); font-style: normal; font-weight: 600; }
+.subtitles .signal { color: var(--signal-orange-light); font-style: normal; font-weight: 600; }
+.subtitles .cyan { color: var(--scan-cyan); font-style: normal; font-weight: 600; }
+
+/* ============= CENAS ============= */
+.scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+  z-index: 2;
+}
+.scene.active { opacity: 1; pointer-events: all; }
+
+/* ───── CENA 1: ABERTURA com logo MandingTech ───── */
+.scene-1 {
+  flex-direction: column;
+  text-align: center;
+}
+.scene-1 .mt-logo {
+  width: clamp(280px, 35vw, 480px);
+  margin-bottom: 40px;
+  opacity: 0;
+}
+.scene.active .mt-logo { animation: logoIn 1.8s 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+@keyframes logoIn {
+  from { opacity: 0; transform: translateY(30px) scale(0.92); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.scene-1 .presents {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  color: var(--ore-400);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  opacity: 0;
+}
+.scene.active .presents { animation: fadeUp 1s 1.6s forwards; }
+
+.scene-1 .product-name {
+  font-family: var(--font-display);
+  font-size: clamp(56px, 9vw, 130px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2vw, 24px);
+}
+.scene.active .product-name { animation: fadeUp 1.2s 2.0s forwards; }
+.scene-1 .product-name .ai { color: var(--ore-400); }
+.scene-1 .product-name .d  { color: var(--ore-600); }
+.scene-1 .product-name .mining {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 400;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+
+.aid-mining-symbol-inline {
+  width: clamp(60px, 10vw, 110px);
+  height: clamp(60px, 10vw, 110px);
+  flex-shrink: 0;
+}
+
+.scene-1 .pitch-tagline {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(18px, 2.4vw, 28px);
+  color: var(--earth-300);
+  margin-top: 28px;
+  opacity: 0;
+  max-width: 800px;
+  line-height: 1.4;
+}
+.scene.active .pitch-tagline { animation: fadeUp 1s 2.6s forwards; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn { to { opacity: 1; } }
+
+/* ───── CENA 2: PROBLEMA ───── */
+.scene-2 {
+  flex-direction: column;
+  padding: 0 6vw;
+}
+.scene-2 .label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  color: var(--signal-orange);
+  text-transform: uppercase;
+  margin-bottom: 32px;
+  opacity: 0;
+}
+.scene.active .label { animation: fadeIn 1s 0.2s forwards; }
+
+.scene-2 .big-stat {
+  font-family: var(--font-display);
+  font-size: clamp(64px, 10vw, 150px);
+  font-weight: 200;
+  line-height: 0.95;
+  color: #fff;
+  margin-bottom: 28px;
+  opacity: 0;
+  text-align: center;
+  letter-spacing: -0.03em;
+}
+.scene.active .big-stat { animation: bigStatIn 1.4s 0.5s forwards; }
+@keyframes bigStatIn {
+  from { opacity: 0; letter-spacing: 0.1em; filter: blur(8px); }
+  to { opacity: 1; letter-spacing: -0.03em; filter: blur(0); }
+}
+.scene-2 .big-stat em {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 400;
+  background: linear-gradient(135deg, var(--ree-violet), var(--scan-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.scene-2 .stat-desc {
+  font-size: 22px;
+  font-weight: 300;
+  max-width: 900px;
+  text-align: center;
+  color: var(--earth-300);
+  opacity: 0;
+  line-height: 1.55;
+}
+.scene.active .stat-desc { animation: fadeUp 1s 1.4s forwards; }
+.scene-2 .stat-desc strong {
+  color: var(--signal-orange-light);
+  font-weight: 500;
+  font-style: italic;
+}
+
+/* camadas geológicas */
+.geo-layers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.scene.active .geo-layers { animation: fadeIn 2s 0.8s forwards; }
+.geo-layer {
+  position: absolute;
+  left: 0; right: 0;
+  height: 1px;
+  background: rgba(232, 178, 58, 0.25);
+}
+
+/* ───── CENA 3: SOLUÇÃO ───── */
+.scene-3 {
+  flex-direction: column;
+  padding: 0 5vw;
+}
+.scene-3 .label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  color: var(--scan-cyan);
+  text-transform: uppercase;
+  margin-bottom: 22px;
+  opacity: 0;
+}
+.scene.active .label { animation: fadeIn 1s 0.2s forwards; }
+
+.scene-3 .product-name {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 7vw, 100px);
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 14px;
+  opacity: 0;
+  text-align: center;
+  letter-spacing: -0.03em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 1.6vw, 20px);
+}
+.scene.active .product-name { animation: fadeUp 1s 0.5s forwards; }
+.scene-3 .product-name .ai { color: var(--ore-400); }
+.scene-3 .product-name .d  { color: var(--ore-600); }
+.scene-3 .product-name .mining {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--earth-200);
+}
+
+.aid-mining-symbol-small {
+  width: clamp(44px, 6vw, 75px);
+  height: clamp(44px, 6vw, 75px);
+}
+
+.scene-3 .tagline {
+  font-family: var(--font-editorial);
+  font-size: 20px;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--earth-300);
+  margin-bottom: 44px;
+  opacity: 0;
+  text-align: center;
+  max-width: 950px;
+  line-height: 1.4;
+}
+.scene.active .tagline { animation: fadeUp 1s 1s forwards; }
+
+.data-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  width: 100%;
+  max-width: 880px;
+}
+.data-row {
+  display: grid;
+  grid-template-columns: 180px 1fr 90px;
+  align-items: center;
+  gap: 20px;
+  padding: 13px 24px;
+  background: rgba(36, 36, 32, 0.7);
+  border-left: 2px solid;
+  backdrop-filter: blur(8px);
+  opacity: 0;
+}
+.data-row:nth-child(1) { border-left-color: var(--scan-cyan); }
+.data-row:nth-child(2) { border-left-color: var(--ore-500); }
+.data-row:nth-child(3) { border-left-color: var(--ree-violet); }
+.data-row:nth-child(4) { border-left-color: var(--signal-orange); }
+.data-row:nth-child(5) { border-left-color: var(--earth-200); }
+
+.scene.active .data-row:nth-child(1) { animation: rowIn 0.6s 1.4s forwards; }
+.scene.active .data-row:nth-child(2) { animation: rowIn 0.6s 1.6s forwards; }
+.scene.active .data-row:nth-child(3) { animation: rowIn 0.6s 1.8s forwards; }
+.scene.active .data-row:nth-child(4) { animation: rowIn 0.6s 2.0s forwards; }
+.scene.active .data-row:nth-child(5) { animation: rowIn 0.6s 2.2s forwards; }
+@keyframes rowIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.data-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.data-desc {
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--earth-300);
+  font-family: var(--font-display);
+}
+.data-tag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-align: right;
+  color: var(--ore-400);
+  text-transform: uppercase;
+}
+
+/* ───── CENA 4: MODELO DE NEGÓCIO ───── */
+.scene-4 {
+  flex-direction: column;
+  padding: 0 6vw;
+}
+.scene-4 .label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  color: var(--ore-400);
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  opacity: 0;
+}
+.scene.active .label { animation: fadeIn 1s 0.2s forwards; }
+
+.scene-4 h2 {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 300;
+  margin-bottom: 50px;
+  text-align: center;
+  opacity: 0;
+  letter-spacing: -0.02em;
+}
+.scene.active h2 { animation: fadeUp 1s 0.5s forwards; }
+.scene-4 h2 em {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 600;
+  color: var(--ore-300);
+}
+
+.layers-bm {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 1000px;
+}
+.layer {
+  display: grid;
+  grid-template-columns: 60px 240px 1fr 160px;
+  gap: 22px;
+  align-items: center;
+  padding: 22px 32px;
+  border: 1px solid rgba(232, 178, 58, 0.18);
+  background: rgba(36, 36, 32, 0.7);
+  opacity: 0;
+}
+.scene.active .layer:nth-child(1) { animation: slideIn 0.8s 1s forwards; }
+.scene.active .layer:nth-child(2) { animation: slideIn 0.8s 1.4s forwards; }
+.scene.active .layer:nth-child(3) { animation: slideIn 0.8s 1.8s forwards; }
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.layer-num {
+  font-family: var(--font-mono);
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--ore-400);
+}
+.layer-type {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: -0.01em;
+}
+.layer-desc {
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--earth-300);
+  line-height: 1.45;
+  font-family: var(--font-display);
+}
+.layer-margin {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--scan-cyan);
+  text-align: right;
+  letter-spacing: 0.05em;
+}
+
+/* ───── CENA 5: TRAÇÃO ───── */
+.scene-5 {
+  flex-direction: column;
+  padding: 0 6vw;
+}
+.scene-5 .label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  color: var(--scan-cyan);
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  opacity: 0;
+}
+.scene.active .label { animation: fadeIn 1s 0.2s forwards; }
+
+.scene-5 h2 {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5.5vw, 64px);
+  font-weight: 300;
+  margin-bottom: 50px;
+  text-align: center;
+  opacity: 0;
+  letter-spacing: -0.02em;
+}
+.scene.active h2 { animation: fadeUp 1s 0.4s forwards; }
+.scene-5 h2 em {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  color: var(--ore-300);
+  font-weight: 600;
+}
+
+.traction-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  width: 100%;
+  max-width: 1200px;
+}
+.traction-card {
+  text-align: center;
+  opacity: 0;
+}
+.scene.active .traction-card:nth-child(1) { animation: fadeUp 0.8s 1s forwards; }
+.scene.active .traction-card:nth-child(2) { animation: fadeUp 0.8s 1.3s forwards; }
+.scene.active .traction-card:nth-child(3) { animation: fadeUp 0.8s 1.6s forwards; }
+.scene.active .traction-card:nth-child(4) { animation: fadeUp 0.8s 1.9s forwards; }
+
+.traction-number {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 200;
+  background: linear-gradient(135deg, var(--ore-500), var(--ore-300));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  line-height: 1;
+  margin-bottom: 16px;
+  letter-spacing: -0.04em;
+}
+.traction-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--earth-400);
+  line-height: 1.5;
+}
+
+/* ───── CENA 6: FECHAMENTO com logo MandingTech ───── */
+.scene-6 {
+  flex-direction: column;
+  text-align: center;
+  padding: 0 6vw;
+}
+.scene-6 .closing {
+  font-family: var(--font-editorial);
+  font-size: clamp(26px, 3.8vw, 48px);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.35;
+  max-width: 1100px;
+  margin-bottom: 50px;
+  opacity: 0;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+.scene.active .closing { animation: fadeUp 1.2s 0.5s forwards; }
+.scene-6 .closing strong {
+  font-family: var(--font-display);
+  font-style: normal;
+  background: linear-gradient(135deg, var(--ore-500), var(--ore-300));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 700;
+}
+
+.scene-6 .mt-logo-final {
+  width: clamp(220px, 28vw, 360px);
+  margin-bottom: 24px;
+  opacity: 0;
+}
+.scene.active .mt-logo-final { animation: fadeUp 1s 1.8s forwards; }
+
+.scene-6 .signoff {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--earth-400);
+  opacity: 0;
+}
+.scene.active .signoff { animation: fadeUp 1s 2.4s forwards; }
+
+.final-ring {
+  position: absolute;
+  width: 90vh; height: 90vh;
+  border: 1px solid var(--ore-500);
+  border-radius: 50%;
+  opacity: 0;
+}
+.scene.active .final-ring { animation: ringIn 2s 0.3s forwards; }
+@keyframes ringIn {
+  from { opacity: 0; transform: scale(0.7) rotate(0); }
+  to { opacity: 0.25; transform: scale(1) rotate(360deg); }
+}
+
+/* ============= TELA INICIAL ============= */
+.welcome {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--earth-900);
+  z-index: 200;
+  text-align: center;
+  padding: 0 8vw;
+  transition: opacity 0.6s ease;
+}
+.welcome.hidden { opacity: 0; pointer-events: none; }
+.welcome .mt-mini {
+  width: 220px;
+  margin-bottom: 36px;
+  opacity: 0.85;
+}
+.welcome h1 {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 7vw, 96px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  margin-bottom: 16px;
+  line-height: 1;
+}
+.welcome h1 .ai { color: var(--ore-400); }
+.welcome h1 .d  { color: var(--ore-600); }
+.welcome h1 .mining {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 400;
+  color: #fff;
+}
+.welcome p {
+  font-family: var(--font-display);
+  font-size: 17px;
+  color: var(--earth-300);
+  font-weight: 300;
+  margin-bottom: 8px;
+  max-width: 720px;
+  line-height: 1.55;
+}
+.welcome .duration {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ore-400);
+  margin-top: 24px;
+  margin-bottom: 40px;
+}
+.welcome .start-btn {
+  padding: 20px 48px;
+  font-size: 12px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  background: var(--ore-500);
+  color: var(--earth-900);
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+.welcome .start-btn:hover {
+  background: var(--ore-300);
+  transform: scale(1.05);
+  box-shadow: 0 0 40px rgba(232, 178, 58, 0.5);
+}
+.welcome .note {
+  margin-top: 36px;
+  font-size: 10px;
+  color: var(--earth-500);
+  font-family: var(--font-mono);
+  letter-spacing: 0.1em;
+  max-width: 560px;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+/* responsivo */
+@media (max-width: 768px) {
+  .traction-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .layer { grid-template-columns: 40px 1fr; gap: 12px; padding: 16px; }
+  .layer-desc, .layer-margin { grid-column: 2; }
+  .data-row { grid-template-columns: 100px 1fr; gap: 12px; padding: 12px; }
+  .data-tag { display: none; }
+  .subtitles { font-size: 16px; }
+}
+
+/* ─── LOGOS PNG (proporção real preservada, sem distorção) ─── */
+img.mt-mini, img.mt-logo, img.mt-logo-final {
+  height: auto !important;
+  object-fit: contain;
+  display: block;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+img.mt-mini { width: 240px; }
+img.mt-logo { width: clamp(320px, 38vw, 520px); }
+img.mt-logo-final { width: clamp(240px, 30vw, 380px); }
+</style>
+</head>
+<body>
+
+<div class="stage">
+
+  <!-- ════════════════ TELA INICIAL ════════════════ -->
+  <div class="welcome" id="welcome">
+    <!-- logo MandingTech (PNG transparente, proporção real 3.75:1) -->
+    <img class="mt-mini" src="logo_manding_transp.png" alt="MandingTech" />
+
+    <h1>
+      <span class="ai">Ai</span><span class="d">D</span> <span class="mining">Mining</span>
+    </h1>
+    <p>Aprendizado de máquina e inteligência artificial para integração de dados multicamadas e análise de favorabilidade de argilas iônicas portadoras de terras raras.</p>
+    <div class="duration">Pitch institucional · 3:00</div>
+    <button class="start-btn" onclick="startPitch()">▶  iniciar apresentação</button>
+    <div class="note">Use Chrome ou Edge com áudio ativado · trilha Mandinga × Kraftwerk × Maracatu sintetizada · narração PT-BR</div>
+  </div>
+
+  <!-- ════════════════ HUD ════════════════ -->
+  <div class="hud">
+    <div class="hud-brand">
+      <div class="hud-mt-mini">
+        <span style="display:inline-block; width:14px; height:14px; background:var(--mt-orange); margin-right:4px;"></span>
+        <span>MandingTech</span>
+      </div>
+    </div>
+    <div class="hud-time" id="timer">00:00 / 03:00</div>
+  </div>
+
+  <!-- ════════════════ CENA 1: ABERTURA ════════════════ -->
+  <div class="scene scene-1" data-scene="1">
+    <!-- LOGO MANDINGTECH GRANDE (PNG transparente) -->
+    <img class="mt-logo" src="logo_manding_transp.png" alt="MandingTech" />
+
+    <div class="presents">apresenta</div>
+
+    <div class="product-name">
+      <!-- símbolo AiD Mining (montanha + estratos + diamante) -->
+      <svg class="aid-mining-symbol-inline" viewBox="0 0 320 320" fill="none">
+        <path d="M160 40 L280 260 L40 260 Z" fill="#2A2420"/>
+        <clipPath id="mtn-c1"><path d="M160 40 L280 260 L40 260 Z"/></clipPath>
+        <g clip-path="url(#mtn-c1)">
+          <rect x="30" y="228" width="260" height="40" fill="rgba(255,255,255,0.10)"/>
+          <rect x="30" y="200" width="260" height="28" fill="rgba(255,255,255,0.14)"/>
+          <rect x="30" y="172" width="260" height="28" fill="rgba(255,255,255,0.20)"/>
+          <rect x="30" y="144" width="260" height="28" fill="rgba(255,255,255,0.14)"/>
+          <rect x="30" y="38" width="260" height="106" fill="rgba(255,255,255,0.08)"/>
+        </g>
+        <path d="M160 40 L280 260 L40 260 Z" fill="none" stroke="#E85D24" stroke-width="3" stroke-linejoin="round" opacity="0.7"/>
+        <path d="M160 100 L182 140 L160 180 L138 140 Z" fill="none" stroke="#E85D24" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M160 110 L176 140 L160 170 L144 140 Z" fill="#E85D24" opacity="0.18"/>
+        <line x1="32" y1="260" x2="288" y2="260" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+      </svg>
+      <span><span class="ai">Ai</span><span class="d">D</span></span>
+      <span class="mining">Mining</span>
+    </div>
+
+    <div class="pitch-tagline">
+      Inteligência mineral para terras raras<br>
+      em argilas iônicas brasileiras
+    </div>
+  </div>
+
+  <!-- ════════════════ CENA 2: PROBLEMA ════════════════ -->
+  <div class="scene scene-2" data-scene="2">
+    <div class="geo-layers" id="geoLayers"></div>
+    <div class="label">o problema</div>
+    <div class="big-stat">terras raras<br><em>invisíveis</em></div>
+    <div class="stat-desc">As argilas iônicas brasileiras escondem o maior potencial mundial de terras raras pesadas. <strong>Mas estão dispersas em camadas de dados desconectadas</strong>, impossíveis de serem lidas por métodos convencionais.</div>
+  </div>
+
+  <!-- ════════════════ CENA 3: SOLUÇÃO ════════════════ -->
+  <div class="scene scene-3" data-scene="3">
+    <div class="label">a solução</div>
+    <div class="product-name">
+      <svg class="aid-mining-symbol-small" viewBox="0 0 320 320" fill="none">
+        <path d="M160 40 L280 260 L40 260 Z" fill="#2A2420"/>
+        <clipPath id="mtn-c3"><path d="M160 40 L280 260 L40 260 Z"/></clipPath>
+        <g clip-path="url(#mtn-c3)">
+          <rect x="30" y="228" width="260" height="40" fill="rgba(255,255,255,0.10)"/>
+          <rect x="30" y="200" width="260" height="28" fill="rgba(255,255,255,0.14)"/>
+          <rect x="30" y="172" width="260" height="28" fill="rgba(255,255,255,0.20)"/>
+          <rect x="30" y="144" width="260" height="28" fill="rgba(255,255,255,0.14)"/>
+        </g>
+        <path d="M160 40 L280 260 L40 260 Z" fill="none" stroke="#E85D24" stroke-width="3" stroke-linejoin="round" opacity="0.7"/>
+        <path d="M160 100 L182 140 L160 180 L138 140 Z" fill="none" stroke="#E85D24" stroke-width="3"/>
+        <path d="M160 110 L176 140 L160 170 L144 140 Z" fill="#E85D24" opacity="0.2"/>
+      </svg>
+      <span><span class="ai">Ai</span><span class="d">D</span></span>
+      <span class="mining">Mining</span>
+    </div>
+    <div class="tagline">Um motor de aprendizado de máquina e inteligência artificial<br>que integra cinco camadas de dados em um único mapa de favorabilidade.</div>
+    <div class="data-stack">
+      <div class="data-row">
+        <div class="data-label">geofísica</div>
+        <div class="data-desc">Radiometria de urânio, tório e potássio · resposta espectral característica</div>
+        <div class="data-tag">camada 01</div>
+      </div>
+      <div class="data-row">
+        <div class="data-label">geoquímica</div>
+        <div class="data-desc">Solo, sedimento de corrente, rocha · razões de elementos terras raras</div>
+        <div class="data-tag">camada 02</div>
+      </div>
+      <div class="data-row">
+        <div class="data-label">geologia</div>
+        <div class="data-desc">Contatos litológicos, granitos férteis, mantos de alteração</div>
+        <div class="data-tag">camada 03</div>
+      </div>
+      <div class="data-row">
+        <div class="data-label">sensoriamento</div>
+        <div class="data-desc">Imagens orbitais multiespectrais · texturas e assinaturas de saprólito</div>
+        <div class="data-tag">camada 04</div>
+      </div>
+      <div class="data-row">
+        <div class="data-label">topografia</div>
+        <div class="data-desc">Modelo digital de elevação · curvatura, drenagem e relevo de detalhe</div>
+        <div class="data-tag">camada 05</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════ CENA 4: MODELO DE NEGÓCIO ════════════════ -->
+  <div class="scene scene-4" data-scene="4">
+    <div class="label">modelo de negócio</div>
+    <h2>Três camadas que se <em>retroalimentam</em></h2>
+    <div class="layers-bm">
+      <div class="layer">
+        <div class="layer-num">01</div>
+        <div class="layer-type">Plataforma por assinatura</div>
+        <div class="layer-desc">Acesso recorrente ao motor de favorabilidade · juniors, mid-tiers e majores</div>
+        <div class="layer-margin">R$ 5–200k / mês</div>
+      </div>
+      <div class="layer">
+        <div class="layer-num">02</div>
+        <div class="layer-type">Serviço potencializado por software</div>
+        <div class="layer-desc">Estudos de targeting e relatórios técnicos turbinados pela plataforma</div>
+        <div class="layer-margin">margem 65–75%</div>
+      </div>
+      <div class="layer">
+        <div class="layer-num">03</div>
+        <div class="layer-type">Participação em valor gerado</div>
+        <div class="layer-desc">Comissão sobre alvos confirmados em sondagem e operações de fusão e aquisição</div>
+        <div class="layer-margin">0,5–2% do valor</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════ CENA 5: TRAÇÃO ════════════════ -->
+  <div class="scene scene-5" data-scene="5">
+    <div class="label">tração e time</div>
+    <h2>O que já <em>está rodando</em></h2>
+    <div class="traction-grid">
+      <div class="traction-card">
+        <div class="traction-number">+20</div>
+        <div class="traction-label">Avaliações<br>Minerais Entregues</div>
+      </div>
+      <div class="traction-card">
+        <div class="traction-number">12</div>
+        <div class="traction-label">Anos de Vale<br>na liderança técnica</div>
+      </div>
+      <div class="traction-card">
+        <div class="traction-number">USP</div>
+        <div class="traction-label">Parceria<br>Politécnica · NAP</div>
+      </div>
+      <div class="traction-card">
+        <div class="traction-number">CRIRSCO</div>
+        <div class="traction-label">Pessoa Qualificada<br>certificada CBRR</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════ CENA 6: FECHAMENTO ════════════════ -->
+  <div class="scene scene-6" data-scene="6">
+    <div class="final-ring"></div>
+    <p class="closing">Embasamos decisões de investimento com <strong>números</strong> e simulamos as premissas de todo o portfólio, sempre ponderando o investimento em relação ao potencial de geração de valor.</p>
+
+    <!-- LOGO MANDINGTECH FINAL (PNG transparente) -->
+    <img class="mt-logo-final" src="logo_manding_transp.png" alt="MandingTech" />
+
+    <div class="signoff">AiD Mining · 2026</div>
+  </div>
+
+  <!-- ════════════════ LEGENDAS ════════════════ -->
+  <div class="subtitles" id="subtitles"></div>
+
+  <!-- ════════════════ TIMELINE ════════════════ -->
+  <div class="timeline">
+    <div class="timeline-fill" id="timelineFill"></div>
+  </div>
+
+  <!-- ════════════════ CONTROLES ════════════════ -->
+  <div class="controls">
+    <button class="btn" onclick="togglePause()" id="pauseBtn">⏸ pausar</button>
+    <button class="btn" onclick="restartPitch()">⟲ reiniciar</button>
+    <button class="btn" onclick="toggleMusic()" id="musicBtn">♪ trilha</button>
+  </div>
+
+</div>
+
+<script>
+// ════════════════ ROTEIRO ════════════════
+const SCRIPT = [
+  {
+    scene: 1,
+    start: 0,
+    duration: 18,
+    narration: "MandingTech apresenta. AiDê Mining. A primeira plataforma brasileira de inteligência mineral dedicada às terras raras em argilas iônicas. Onde os dados encontram a geologia. E a geologia encontra o futuro.",
+    subtitles: [
+      { time: 1, text: '<span class="signal">MandingTech</span> apresenta.' },
+      { time: 4, text: '<span class="accent">AiD Mining</span>.' },
+      { time: 7, text: 'A primeira plataforma brasileira de <span class="ree">inteligência mineral</span>.' },
+      { time: 12, text: 'Onde os dados encontram a geologia.' },
+      { time: 15, text: 'E a geologia encontra o <span class="accent">futuro</span>.' }
+    ]
+  },
+  {
+    scene: 2,
+    start: 18,
+    duration: 28,
+    narration: "O Brasil tem o maior potencial mundial de terras raras pesadas, escondidas em argilas iônicas. Mas esse potencial está disperso em camadas de dados desconectadas. Geofísica de um lado. Geoquímica de outro. Geologia, sensoriamento e topografia, cada um em seu silo. Os métodos convencionais não enxergam o todo. Cada decisão exploratória nasce incompleta. E bilhões em ativos minerais permanecem invisíveis no subsolo brasileiro.",
+    subtitles: [
+      { time: 18.8, text: 'O Brasil tem o maior potencial mundial de <span class="ree">terras raras pesadas</span>.' },
+      { time: 23, text: 'Escondidas em <span class="ree">argilas iônicas</span>.' },
+      { time: 26, text: 'Disperso em camadas de dados <span class="signal">desconectadas</span>.' },
+      { time: 30, text: 'Geofísica · Geoquímica · Geologia.' },
+      { time: 33.5, text: 'Sensoriamento · Topografia. Cada um em seu silo.' },
+      { time: 38, text: 'Os métodos convencionais não enxergam o todo.' },
+      { time: 41.5, text: 'Bilhões em ativos seguem <span class="signal">invisíveis</span> no subsolo.' }
+    ]
+  },
+  {
+    scene: 3,
+    start: 46,
+    duration: 40,
+    narration: "Nossa solução é o AiDê Mining. Um motor de aprendizado de máquina e inteligência artificial, treinado especificamente para argilas iônicas brasileiras. Ele integra cinco camadas de dados em um único mapa de favorabilidade. A primeira é a geofísica, com radiometria de urânio, tório e potássio. A segunda é a geoquímica, dos solos, sedimentos e rochas. A terceira é a geologia, com os contatos litológicos e os granitos férteis. A quarta é o sensoriamento orbital, que revela texturas e assinaturas de saprólito. E a quinta é a topografia de detalhe, que define o relevo onde as terras raras se concentram. O modelo aprende com os depósitos já conhecidos. E aponta, com rigor estatístico, onde estão os próximos.",
+    subtitles: [
+      { time: 47, text: 'Nossa solução é o <span class="accent">AiD Mining</span>.' },
+      { time: 50, text: 'Aprendizado de máquina e inteligência artificial.' },
+      { time: 54, text: 'Treinado para <span class="ree">argilas iônicas brasileiras</span>.' },
+      { time: 58, text: '<span class="cyan">Cinco camadas de dados</span> em um único mapa.' },
+      { time: 62.5, text: 'Geofísica · radiometria de U-Th-K.' },
+      { time: 66.5, text: 'Geoquímica · solos, sedimentos e rochas.' },
+      { time: 70.5, text: 'Geologia · contatos e granitos férteis.' },
+      { time: 74.5, text: 'Sensoriamento orbital · saprólito visível.' },
+      { time: 78.5, text: 'Topografia · relevo de concentração.' },
+      { time: 82.5, text: 'O modelo aponta <span class="ree">onde estão os próximos depósitos</span>.' }
+    ]
+  },
+  {
+    scene: 4,
+    start: 86,
+    duration: 38,
+    narration: "Nosso modelo de negócio tem três camadas que se retroalimentam. A primeira camada é a plataforma por assinatura, com mensalidades de cinco mil a duzentos mil reais, atendendo desde juniors até majores. A segunda camada é o serviço potencializado por software, em que entregamos estudos técnicos completos, com a velocidade da plataforma e margem de até setenta e cinco por cento. A terceira camada é a participação no valor gerado, com comissão sobre alvos confirmados em sondagem ou em operações de fusão e aquisição. Cada camada gera dados que treinam a próxima. Cada cliente que entra fortalece o modelo para todos os clientes seguintes.",
+    subtitles: [
+      { time: 87, text: 'Modelo de negócio em <span class="accent">três camadas</span> que se retroalimentam.' },
+      { time: 91, text: '<span class="accent">Plataforma por assinatura</span>.' },
+      { time: 94, text: 'R$ 5 mil a 200 mil por mês · juniors a majores.' },
+      { time: 99, text: '<span class="accent">Serviço potencializado por software</span>.' },
+      { time: 103, text: 'Velocidade da plataforma · margem até 75%.' },
+      { time: 108, text: '<span class="accent">Participação no valor gerado</span>.' },
+      { time: 112, text: 'Comissão em alvos e em fusões e aquisições.' },
+      { time: 117, text: 'Cada cliente <span class="accent">fortalece o modelo</span>.' }
+    ]
+  },
+  {
+    scene: 5,
+    start: 124,
+    duration: 30,
+    narration: "Tração e time. Mais de vinte avaliações minerais já entregues a clientes do setor. Doze anos de experiência na liderança técnica da Vale, a maior mineradora de ferro do mundo. Parceria estratégica com a Escola Politécnica da Universidade de São Paulo, e com o Núcleo de Apoio à Pesquisa em Mineração. E pessoa qualificada certificada pela Comissão Brasileira de Recursos e Reservas, no padrão internacional CRIRSCO. Tecnologia, ciência e governança em um único motor.",
+    subtitles: [
+      { time: 124.8, text: '<span class="accent">Tração e time</span>.' },
+      { time: 127, text: 'Mais de <span class="accent">vinte avaliações</span> minerais entregues.' },
+      { time: 132, text: '<span class="accent">Doze anos de Vale</span> na liderança técnica.' },
+      { time: 137, text: 'Parceria <span class="accent">Politécnica da USP</span>.' },
+      { time: 141.5, text: 'Núcleo de Apoio à Pesquisa em Mineração.' },
+      { time: 146, text: 'Pessoa Qualificada <span class="accent">CRIRSCO</span>.' },
+      { time: 150, text: 'Tecnologia · ciência · <span class="accent">governança</span>.' }
+    ]
+  },
+  {
+    scene: 6,
+    start: 154,
+    duration: 26,
+    narration: "Embasamos decisões de investimento com números. E simulamos as premissas de todo o portfólio. Sempre ponderando o investimento em relação ao potencial de geração de valor. MandingTech. AiDê Mining. O Brasil das terras raras, finalmente visível. Inteligência mineral, com sotaque brasileiro.",
+    subtitles: [
+      { time: 154.8, text: 'Embasamos decisões de investimento com <span class="accent">números</span>.' },
+      { time: 159.5, text: 'Simulamos as premissas de <span class="accent">todo o portfólio</span>.' },
+      { time: 164, text: 'Investimento em relação ao <span class="accent">potencial de valor</span>.' },
+      { time: 169, text: '<span class="signal">MandingTech</span> · <span class="accent">AiD Mining</span>.' },
+      { time: 172, text: 'O <span class="ree">Brasil das terras raras</span>, finalmente visível.' },
+      { time: 176, text: 'Inteligência mineral, com <span class="accent">sotaque brasileiro</span>.' }
+    ]
+  }
+];
+
+const TOTAL_DURATION = 180;
+
+// ════════════════ ESTADO ════════════════
+let startTime = null;
+let pausedAt = 0;
+let isPaused = false;
+let isPlaying = false;
+let animationFrame = null;
+let currentSceneIdx = -1;
+let currentSubtitleIdx = -1;
+let musicEnabled = true;
+let audioCtx = null;
+let scheduledSpeeches = [];
+let scheduledAudioTimeouts = [];
+
+// ════════════════ START ════════════════
+function startPitch() {
+  document.getElementById('welcome').classList.add('hidden');
+  isPlaying = true;
+  startTime = performance.now();
+  pausedAt = 0;
+  generateGeoLayers();
+  if (musicEnabled) startMandingaTrilha();
+  speakNarration();
+  tick();
+}
+
+function restartPitch() {
+  if (animationFrame) cancelAnimationFrame(animationFrame);
+  window.speechSynthesis.cancel();
+  scheduledSpeeches.forEach(id => clearTimeout(id));
+  scheduledSpeeches = [];
+  scheduledAudioTimeouts.forEach(id => clearTimeout(id));
+  scheduledAudioTimeouts = [];
+  stopMusic();
+  document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+  document.getElementById('subtitles').classList.remove('visible');
+  document.getElementById('timelineFill').style.width = '0%';
+  currentSceneIdx = -1;
+  currentSubtitleIdx = -1;
+  isPaused = false;
+  document.getElementById('pauseBtn').textContent = '⏸ pausar';
+  setTimeout(() => startPitch(), 200);
+}
+
+function togglePause() {
+  if (!isPlaying) return;
+  isPaused = !isPaused;
+  const btn = document.getElementById('pauseBtn');
+  if (isPaused) {
+    pausedAt = performance.now();
+    cancelAnimationFrame(animationFrame);
+    window.speechSynthesis.pause();
+    if (audioCtx && audioCtx.state === 'running') audioCtx.suspend();
+    btn.textContent = '▶ continuar';
+  } else {
+    startTime += performance.now() - pausedAt;
+    window.speechSynthesis.resume();
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    btn.textContent = '⏸ pausar';
+    tick();
+  }
+}
+
+function toggleMusic() {
+  musicEnabled = !musicEnabled;
+  const btn = document.getElementById('musicBtn');
+  if (musicEnabled) {
+    btn.textContent = '♪ trilha';
+    if (isPlaying) startMandingaTrilha();
+  } else {
+    btn.textContent = '♪ silêncio';
+    stopMusic();
+  }
+}
+
+// ════════════════ NARRAÇÃO ════════════════
+function speakNarration() {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+
+  const startSpeech = () => {
+    SCRIPT.forEach((scene) => {
+      const id = setTimeout(() => {
+        if (!isPlaying) return;
+        const phrases = scene.narration.split(/(?<=[.!?])\s+/).filter(Boolean);
+        phrases.forEach((phrase) => {
+          const u = new SpeechSynthesisUtterance(phrase);
+          u.lang = 'pt-BR';
+          u.rate = 0.92;
+          u.pitch = 1.0;
+          u.volume = 1.0;
+          const voices = window.speechSynthesis.getVoices();
+          const ptVoices = voices.filter(v => v.lang === 'pt-BR' || v.lang.startsWith('pt'));
+          const preferred = ptVoices.find(v => /Google|Microsoft|Luciana|Helena|Maria|Felipe|Daniel/i.test(v.name)) || ptVoices[0];
+          if (preferred) u.voice = preferred;
+          window.speechSynthesis.speak(u);
+        });
+      }, scene.start * 1000);
+      scheduledSpeeches.push(id);
+    });
+  };
+
+  if (window.speechSynthesis.getVoices().length > 0) {
+    startSpeech();
+  } else {
+    window.speechSynthesis.onvoiceschanged = startSpeech;
+  }
+}
+
+// ════════════════════════════════════════════════════════════════
+// TRILHA: MANDINGA × KRAFTWERK × MARACATU (loopável, 180s)
+// Adaptado do logo-animation original para tocar durante todo pitch
+// ════════════════════════════════════════════════════════════════
+function startMandingaTrilha() {
+  stopMusic();
+  try {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const ctx = audioCtx;
+
+    // master + compressor (glue)
+    const master = ctx.createGain();
+    master.gain.value = 0;
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -18;
+    comp.ratio.value = 4;
+    comp.attack.value = 0.005;
+    comp.release.value = 0.12;
+    master.connect(comp).connect(ctx.destination);
+
+    // fade-in
+    master.gain.linearRampToValueAtTime(0.28, ctx.currentTime + 4);
+
+    const bpm = 86;
+    const beat = 60 / bpm;
+    const bar = beat * 4;
+    const sub = beat / 3;
+
+    // ─── UTILS ───
+    function noiseBuf(sec, wood) {
+      const n = Math.floor(ctx.sampleRate * sec);
+      const buf = ctx.createBuffer(1, n, ctx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) {
+        const env = wood ? Math.exp(-i / (n * 0.05)) : Math.pow(1 - i / n, 2);
+        d[i] = (Math.random() * 2 - 1) * env;
+      }
+      return buf;
+    }
+
+    // ─── NIMBA (3 tambores cerimoniais) ───
+    function nimbaLow(start, vel) {
+      vel = vel || 1;
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(95, start);
+      o.frequency.exponentialRampToValueAtTime(34, start + 0.45);
+      g.gain.setValueAtTime(0.0001, start);
+      g.gain.exponentialRampToValueAtTime(0.55 * vel, start + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, start + 0.7);
+      o.connect(g); g.connect(master);
+      o.start(start); o.stop(start + 0.75);
+    }
+    function nimbaMid(start, vel) {
+      vel = vel || 1;
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(180, start);
+      o.frequency.exponentialRampToValueAtTime(80, start + 0.3);
+      g.gain.setValueAtTime(0.0001, start);
+      g.gain.exponentialRampToValueAtTime(0.32 * vel, start + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, start + 0.4);
+      o.connect(g); g.connect(master);
+      o.start(start); o.stop(start + 0.45);
+    }
+    function nimbaHigh(start, vel) {
+      vel = vel || 1;
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(280, start);
+      o.frequency.exponentialRampToValueAtTime(150, start + 0.2);
+      g.gain.setValueAtTime(0.0001, start);
+      g.gain.exponentialRampToValueAtTime(0.22 * vel, start + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, start + 0.3);
+      o.connect(g); g.connect(master);
+      o.start(start); o.stop(start + 0.35);
+    }
+
+    // ─── DAWURO (sino de ferro, padrão 12/8) ───
+    function dawuro(start, accent, vel) {
+      vel = vel || 0.5;
+      const o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'square'; o.frequency.value = accent ? 1850 : 1620;
+      o2.type = 'square'; o2.frequency.value = (accent ? 1850 : 1620) * 1.504;
+      const f = ctx.createBiquadFilter(); f.type = 'bandpass';
+      f.frequency.value = accent ? 2200 : 1800; f.Q.value = 8;
+      g.gain.setValueAtTime(0.0001, start);
+      g.gain.exponentialRampToValueAtTime((accent ? 0.07 : 0.04) * vel, start + 0.002);
+      g.gain.exponentialRampToValueAtTime(0.0001, start + 0.15);
+      o.connect(f); o2.connect(f); f.connect(g); g.connect(master);
+      o.start(start); o.stop(start + 0.18);
+      o2.start(start); o2.stop(start + 0.18);
+    }
+
+    // ─── BALAFON ───
+    function balafon(start, freq, vel) {
+      vel = vel || 0.5;
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'triangle'; o.frequency.value = freq;
+      const o2 = ctx.createOscillator(), g2 = ctx.createGain();
+      o2.type = 'triangle'; o2.frequency.value = freq * 2.76;
+      g.gain.setValueAtTime(0.0001, start);
+      g.gain.exponentialRampToValueAtTime(0.18 * vel, start + 0.003);
+      g.gain.exponentialRampToValueAtTime(0.0001, start + 0.4);
+      o.connect(g); g.connect(master);
+      o.start(start); o.stop(start + 0.45);
+      g2.gain.setValueAtTime(0.0001, start);
+      g2.gain.exponentialRampToValueAtTime(0.05 * vel, start + 0.002);
+      g2.gain.exponentialRampToValueAtTime(0.0001, start + 0.1);
+      o2.connect(g2); g2.connect(master);
+      o2.start(start); o2.stop(start + 0.14);
+    }
+
+    // ─── KORA (harpa Mandinga 21 cordas) ───
+    function kora(start, freq, vel) {
+      vel = vel || 0.5;
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'triangle'; o.frequency.value = freq;
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass'; bp.frequency.value = freq * 2.2; bp.Q.value = 10;
+      g.gain.setValueAtTime(0.0001, start);
+      g.gain.exponentialRampToValueAtTime(0.11 * vel, start + 0.002);
+      g.gain.exponentialRampToValueAtTime(0.0001, start + 1.1);
+      o.connect(bp); bp.connect(g); g.connect(master);
+      o.start(start); o.stop(start + 1.2);
+    }
+
+    // ─── DJEMBE SLAP ───
+    function djembeSlap(start, vel) {
+      vel = vel || 0.5;
+      const buf = noiseBuf(0.08);
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const f = ctx.createBiquadFilter();
+      f.type = 'bandpass'; f.frequency.value = 2200; f.Q.value = 1.5;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(vel * 0.18, start);
+      g.gain.exponentialRampToValueAtTime(0.001, start + 0.08);
+      src.connect(f); f.connect(g); g.connect(master);
+      src.start(start); src.stop(start + 0.1);
+    }
+
+    // ─── ALFAIA (Maracatu kick) ───
+    function alfaia(start, vel) {
+      const o = ctx.createOscillator(), env = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(120, start);
+      o.frequency.exponentialRampToValueAtTime(45, start + 0.15);
+      env.gain.setValueAtTime(0, start);
+      env.gain.linearRampToValueAtTime((vel || 0.4) * 0.5, start + 0.005);
+      env.gain.exponentialRampToValueAtTime(0.001, start + 0.3);
+      o.connect(env); env.connect(master);
+      o.start(start); o.stop(start + 0.35);
+
+      // skin slap
+      const buf = noiseBuf(0.06);
+      const noise = ctx.createBufferSource();
+      noise.buffer = buf;
+      const nfilt = ctx.createBiquadFilter();
+      nfilt.type = 'bandpass'; nfilt.frequency.value = 400; nfilt.Q.value = 2;
+      const nenv = ctx.createGain();
+      nenv.gain.setValueAtTime(vel * 0.12 || 0.06, start);
+      nenv.gain.exponentialRampToValueAtTime(0.001, start + 0.08);
+      noise.connect(nfilt); nfilt.connect(nenv); nenv.connect(master);
+      noise.start(start); noise.stop(start + 0.1);
+    }
+
+    // ─── KRAFTWERK SEQUENCER ───
+    function synthNote(freq, start, dur, vol) {
+      const osc = ctx.createOscillator();
+      const filt = ctx.createBiquadFilter();
+      const env = ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.value = freq;
+      filt.type = 'lowpass';
+      filt.Q.value = 8;
+      filt.frequency.setValueAtTime(400, start);
+      filt.frequency.linearRampToValueAtTime(1800, start + 0.05);
+      filt.frequency.exponentialRampToValueAtTime(500, start + dur);
+      env.gain.setValueAtTime(0, start);
+      env.gain.linearRampToValueAtTime(vol || 0.05, start + 0.01);
+      env.gain.setValueAtTime(vol || 0.05, start + dur * 0.6);
+      env.gain.linearRampToValueAtTime(0, start + dur);
+      osc.connect(filt); filt.connect(env); env.connect(master);
+      osc.start(start); osc.stop(start + dur + 0.05);
+    }
+
+    // ─── SUB BASS (slides cinematográficos) ───
+    function subBass(start, dur, freq1, freq2) {
+      const osc = ctx.createOscillator();
+      const env = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq1, start);
+      if (freq2) osc.frequency.exponentialRampToValueAtTime(freq2, start + dur * 0.5);
+      env.gain.setValueAtTime(0, start);
+      env.gain.linearRampToValueAtTime(0.12, start + 0.02);
+      env.gain.setValueAtTime(0.12, start + dur * 0.7);
+      env.gain.linearRampToValueAtTime(0, start + dur);
+      osc.connect(env); env.connect(master);
+      osc.start(start); osc.stop(start + dur + 0.05);
+    }
+
+    // ─── HI-HAT mecânico ───
+    function hihat(start, vol) {
+      const buf = noiseBuf(0.04);
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const filt = ctx.createBiquadFilter();
+      filt.type = 'highpass'; filt.frequency.value = 7000;
+      const env = ctx.createGain();
+      env.gain.setValueAtTime(vol || 0.03, start);
+      env.gain.exponentialRampToValueAtTime(0.001, start + 0.04);
+      src.connect(filt); filt.connect(env); env.connect(master);
+      src.start(start); src.stop(start + 0.06);
+    }
+
+    // ─── AGOGÔ ───
+    function agogo(start, freq) {
+      const o = ctx.createOscillator(), o2 = ctx.createOscillator(), env = ctx.createGain();
+      o.type = 'triangle'; o2.type = 'triangle';
+      o.frequency.value = freq; o2.frequency.value = freq * 1.504;
+      env.gain.setValueAtTime(0.04, start);
+      env.gain.exponentialRampToValueAtTime(0.001, start + 0.12);
+      o.connect(env); o2.connect(env); env.connect(master);
+      o.start(start); o2.start(start);
+      o.stop(start + 0.15); o2.stop(start + 0.15);
+    }
+
+    // ════════════════ PADRÕES ════════════════
+    const BELL_12       = [1,0,1,0,1,1,0,1,0,1,0,1];
+    const NIMBA_LOW_PAT = [1,0,0,0,0,0,1,0,0,0,0,0];
+    const NIMBA_MID_PAT = [0,0,0,1,0,0,0,0,0,1,0,0];
+    const NIMBA_HI_PAT  = [0,1,0,1,0,1,0,1,0,1,0,1];
+    const BALAFON_NOTES = [233.08, 277.18, 311.13, 349.23, 415.30, 466.16, 554.37, 622.25];
+    const ARP_NOTES     = [146.83, 174.61, 196.00, 220.00, 261.63, 293.66, 220.00, 196.00];
+    const MARACATU_PAT  = [1,0,0,0.7,0,1,0,0.7,0.5,0,0,0.7,0,1,0,0.6];
+
+    // ════════════════ COMPOR 180s ════════════════
+    // estratégia: tocar trilha em loops temáticos por cena
+    const T0 = ctx.currentTime;
+
+    // CENA 1 (0-18s): introdução leve — kora + kalimba ambient + 1 nimba
+    for (let barI = 0; barI < 4; barI++) {
+      for (let pos = 0; pos < 12; pos++) {
+        const t = T0 + 1 + (barI * 12 + pos) * sub;
+        if (t > T0 + 18) break;
+        if (BELL_12[pos] && barI >= 1) dawuro(t, pos % 2 === 1, 0.3);
+        if (pos === 0 && barI >= 1) nimbaLow(t, 0.5);
+        if (pos === 5 || pos === 11) {
+          if (barI >= 1) kora(t, BALAFON_NOTES[Math.floor(Math.random() * 4) + 2], 0.55);
+        }
+      }
+    }
+    subBass(T0 + 1, bar * 2, 55, 44);
+
+    // CENA 2 (18-46s): tensão — sub bass profundo + clave esparsa + alfaia ocasional
+    for (let barI = 0; barI < 10; barI++) {
+      const tBase = T0 + 18 + barI * bar;
+      if (tBase > T0 + 46) break;
+      // alfaia sincopado
+      for (let p = 0; p < MARACATU_PAT.length; p++) {
+        if (MARACATU_PAT[p] > 0) {
+          const kt = tBase + p * (beat * 0.25);
+          if (kt < T0 + 46) alfaia(kt, MARACATU_PAT[p] * 0.22);
+        }
+      }
+      // clave/agogô esparsa
+      for (let cc = 0; cc < 5; cc++) {
+        const ct = tBase + [0, 0.75, 1.5, 2.25, 3][cc] * beat;
+        if (ct < T0 + 46) agogo(ct, cc % 2 === 0 ? 1200 : 900);
+      }
+      // sub bass cinematográfico
+      if (barI % 2 === 0) subBass(tBase, bar * 2, 50 + barI * 2, 44);
+    }
+
+    // CENA 3 (46-86s): solução — entram NIMBA completo + balafon + sequencer Kraftwerk
+    for (let barI = 0; barI < 14; barI++) {
+      for (let pos = 0; pos < 12; pos++) {
+        const t = T0 + 46 + (barI * 12 + pos) * sub;
+        if (t > T0 + 86) break;
+        if (BELL_12[pos]) dawuro(t, pos % 2 === 1, 0.45);
+        if (NIMBA_LOW_PAT[pos]) nimbaLow(t, 0.85);
+        if (NIMBA_MID_PAT[pos]) nimbaMid(t, 0.7);
+        if (NIMBA_HI_PAT[pos])  nimbaHigh(t, 0.5);
+        if (barI >= 1 && (pos === 2 || pos === 8)) djembeSlap(t, 0.55);
+        if (barI >= 2 && pos === 4) {
+          for (let k = 0; k < 4; k++) balafon(t + k * sub * 0.5, BALAFON_NOTES[5 - k], 0.45);
+        }
+        if (barI >= 2 && pos === 10) balafon(t, BALAFON_NOTES[2], 0.4);
+        if (barI >= 1 && (pos === 5 || pos === 11)) {
+          kora(t, BALAFON_NOTES[Math.floor(Math.random() * 4) + 2], 0.4);
+        }
+      }
+    }
+    // arpeggios Kraftwerk — entram durante a cena 3
+    for (let i = 0; i < 100; i++) {
+      const t = T0 + 50 + i * beat * 0.5;
+      if (t > T0 + 86) break;
+      synthNote(ARP_NOTES[i % ARP_NOTES.length], t, beat * 0.4, 0.05);
+    }
+    // hihats mecânicos
+    for (let h = 0; h < 200; h++) {
+      const ht = T0 + 50 + h * beat * 0.25;
+      if (ht > T0 + 86) break;
+      hihat(ht, 0.025 + (h % 4 === 0 ? 0.015 : 0));
+    }
+
+    // CENA 4 (86-124s): modelo — repete padrão completo, mais peso no maracatu
+    for (let barI = 0; barI < 12; barI++) {
+      for (let pos = 0; pos < 12; pos++) {
+        const t = T0 + 86 + (barI * 12 + pos) * sub;
+        if (t > T0 + 124) break;
+        if (BELL_12[pos]) dawuro(t, pos % 2 === 1, 0.4);
+        if (NIMBA_LOW_PAT[pos]) nimbaLow(t, 0.7);
+        if (NIMBA_MID_PAT[pos]) nimbaMid(t, 0.55);
+        if (NIMBA_HI_PAT[pos])  nimbaHigh(t, 0.4);
+      }
+      // alfaia maracatu
+      const tBase = T0 + 86 + barI * bar;
+      for (let p = 0; p < MARACATU_PAT.length; p++) {
+        if (MARACATU_PAT[p] > 0) {
+          const kt = tBase + p * (beat * 0.25);
+          if (kt < T0 + 124) alfaia(kt, MARACATU_PAT[p] * 0.28);
+        }
+      }
+    }
+
+    // CENA 5 (124-154s): tração — clímax, todos os elementos
+    for (let barI = 0; barI < 10; barI++) {
+      for (let pos = 0; pos < 12; pos++) {
+        const t = T0 + 124 + (barI * 12 + pos) * sub;
+        if (t > T0 + 154) break;
+        if (BELL_12[pos]) dawuro(t, pos % 2 === 1, 0.5);
+        if (NIMBA_LOW_PAT[pos]) nimbaLow(t, 0.9);
+        if (NIMBA_MID_PAT[pos]) nimbaMid(t, 0.7);
+        if (NIMBA_HI_PAT[pos])  nimbaHigh(t, 0.55);
+        if (pos === 2 || pos === 8) djembeSlap(t, 0.6);
+        if (pos === 4) for (let k = 0; k < 4; k++) balafon(t + k * sub * 0.5, BALAFON_NOTES[5 - k], 0.5);
+      }
+    }
+    for (let i = 0; i < 80; i++) {
+      const t = T0 + 124 + i * beat * 0.5;
+      if (t > T0 + 154) break;
+      synthNote(ARP_NOTES[i % ARP_NOTES.length], t, beat * 0.4, 0.06);
+    }
+
+    // CENA 6 (154-180s): fechamento — desce, kora + sub bass cerimonial
+    for (let barI = 0; barI < 8; barI++) {
+      const tBase = T0 + 154 + barI * bar;
+      if (tBase > T0 + 178) break;
+      // batida cerimonial mais espaçada
+      for (let pos = 0; pos < 12; pos++) {
+        const t = tBase + pos * sub;
+        if (t > T0 + 178) break;
+        if (BELL_12[pos] && pos % 2 === 0) dawuro(t, false, 0.3);
+        if (NIMBA_LOW_PAT[pos]) nimbaLow(t, 0.6);
+        if (pos === 5 || pos === 11) kora(t, BALAFON_NOTES[Math.floor(Math.random() * 3) + 2], 0.5);
+      }
+    }
+    // sub bass final
+    subBass(T0 + 154, bar * 3, 55, 62);
+    subBass(T0 + 165, bar * 3, 62, 44);
+
+    // Master fade-out (175s -> 180s)
+    master.gain.setValueAtTime(0.28, T0 + 175);
+    master.gain.linearRampToValueAtTime(0, T0 + 180);
+
+    // cleanup
+    const cleanupId = setTimeout(() => {
+      stopMusic();
+    }, 182000);
+    scheduledAudioTimeouts.push(cleanupId);
+
+  } catch (e) {
+    console.warn('Trilha não disponível:', e);
+  }
+}
+
+function stopMusic() {
+  if (audioCtx) {
+    try { audioCtx.close(); } catch(e) {}
+    audioCtx = null;
+  }
+  scheduledAudioTimeouts.forEach(id => clearTimeout(id));
+  scheduledAudioTimeouts = [];
+}
+
+// ════════════════ LOOP ════════════════
+function tick() {
+  if (isPaused || !isPlaying) return;
+
+  const elapsed = (performance.now() - startTime) / 1000;
+  const progress = Math.min(elapsed / TOTAL_DURATION, 1);
+
+  document.getElementById('timer').textContent =
+    `${formatTime(elapsed)} / ${formatTime(TOTAL_DURATION)}`;
+  document.getElementById('timelineFill').style.width = `${progress * 100}%`;
+
+  let activeSceneIdx = -1;
+  for (let i = SCRIPT.length - 1; i >= 0; i--) {
+    if (elapsed >= SCRIPT[i].start) {
+      activeSceneIdx = i;
+      break;
+    }
+  }
+  if (activeSceneIdx !== currentSceneIdx && activeSceneIdx >= 0) {
+    document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+    const sceneEl = document.querySelector(`[data-scene="${SCRIPT[activeSceneIdx].scene}"]`);
+    if (sceneEl) sceneEl.classList.add('active');
+    currentSceneIdx = activeSceneIdx;
+    currentSubtitleIdx = -1;
+  }
+
+  if (activeSceneIdx >= 0) {
+    const subs = SCRIPT[activeSceneIdx].subtitles;
+    let activeSub = -1;
+    for (let i = subs.length - 1; i >= 0; i--) {
+      if (elapsed >= subs[i].time) {
+        activeSub = i;
+        break;
+      }
+    }
+    if (activeSub !== currentSubtitleIdx && activeSub >= 0) {
+      const subEl = document.getElementById('subtitles');
+      subEl.classList.remove('visible');
+      setTimeout(() => {
+        subEl.innerHTML = subs[activeSub].text;
+        subEl.classList.add('visible');
+      }, 200);
+      currentSubtitleIdx = activeSub;
+    }
+  }
+
+  if (elapsed >= TOTAL_DURATION) {
+    isPlaying = false;
+    document.getElementById('subtitles').classList.remove('visible');
+    return;
+  }
+
+  animationFrame = requestAnimationFrame(tick);
+}
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+// ════════════════ EFEITO CAMADAS GEOLÓGICAS ════════════════
+function generateGeoLayers() {
+  const container = document.getElementById('geoLayers');
+  if (!container) return;
+  container.innerHTML = '';
+  for (let i = 0; i < 14; i++) {
+    const el = document.createElement('div');
+    el.className = 'geo-layer';
+    el.style.top = (5 + i * 7) + '%';
+    el.style.opacity = (0.1 + Math.random() * 0.3).toFixed(2);
+    el.style.animation = `fadeIn 1.5s ${0.3 + i * 0.12}s forwards`;
+    container.appendChild(el);
+  }
+}
+
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.getVoices();
+}
+</script>
+</body>
+</html>
